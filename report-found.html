@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Report Found Item</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/report-found.css">
+</head>
+<body>
+<header>
+  <h1><span>Lost & Found Portal</span></h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="report-lost.html">Report Lost</a>
+    <a class="active" href="report-found.html">Report Found</a>
+    <a href="search.html">Search</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Report a Found Item</h2>
+    <div class="page-grid">
+      <div class="form-panel">
+        <div class="form-container">
+          <form id="foundForm" action="backend/submit_found.php" method="post" enctype="multipart/form-data">
+            <div class="form-row-2">
+              <div>
+                <label>Item Name</label>
+                <input type="text" name="name" required>
+              </div>
+              <div>
+                <label>Category</label>
+                <select name="category" required>
+                  <option>Books</option>
+                  <option>Electronics</option>
+                  <option>Bags</option>
+                  <option>ID Cards</option>
+                  <option>Accessories</option>
+                  <option>Others</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label>Date Found</label>
+                <input type="date" name="date_occured" required>
+              </div>
+              <div>
+                <label>Location</label>
+                <input type="text" name="location" placeholder="e.g. Auditorium" required>
+              </div>
+            </div>
+
+            <label>Description</label>
+            <textarea name="description" rows="4"></textarea>
+
+            <label>Contact Info (phone or email)</label>
+            <input type="text" name="contact_info" placeholder="so owner can contact you" required>
+
+            <div class="meta-row">
+              <div class="meta-item">Tip: add a clear photo to help owners identify the item</div>
+              <div class="meta-item">Fields marked required must be filled</div>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit">Submit Report</button>
+              <button type="button" class="secondary" onclick="document.getElementById('imageInput').click()">Upload Image</button>
+            </div>
+              <input id="imageInput" style="display:none" type="file" name="image" accept="image/*">
+              <script>
+              // Image preview and drag-drop handling
+              (function(){
+                const input = document.getElementById('imageInput');
+                const preview = document.getElementById('previewBox');
+
+                function showPreview(file){
+                  if(!file) return;
+                  const img = document.createElement('img');
+                  img.src = URL.createObjectURL(file);
+                  img.onload = ()=> URL.revokeObjectURL(img.src);
+                  preview.innerHTML = '';
+                  preview.appendChild(img);
+                }
+
+                input.addEventListener('change', e=>{ showPreview(e.target.files[0]); });
+
+                // Drag & drop
+                preview.addEventListener('dragover', e=>{ e.preventDefault(); preview.style.opacity=0.9; });
+                preview.addEventListener('dragleave', e=>{ preview.style.opacity=1; });
+                preview.addEventListener('drop', e=>{
+                  e.preventDefault(); preview.style.opacity=1;
+                  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+                  if(f) { input.files = e.dataTransfer.files; showPreview(f); }
+                });
+              })();
+              </script>
+            <input id="imageInput" style="display:none" type="file" name="image" accept="image/*">
+          </form>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="file-preview" id="previewBox">Drop or select an image to preview</div>
+        <div class="file-hint">Accepted: JPG, PNG. Max recommended size: 5MB.</div>
+        <div style="height:12px"></div>
+        <div class="help-text">
+          <h4 style="margin:0 0 8px">Quick tips</h4>
+          <ul style="margin:0 0 0 18px; padding:0; color:var(--muted)">
+            <li>Use a clear photo showing unique marks.</li>
+            <li>Mention the exact location where you found it.</li>
+            <li>Provide contact details so owners can reach you.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>© 2025 Lost & Found Portal</footer>
+</body>
+</html>
